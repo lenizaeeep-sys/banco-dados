@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DB_CORE | Infraestrutura de Dados de Alta Performance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#122131",
+                      "primary-container": "#0f172a",
+                      "surface": "#051424",
+                      "on-background": "#d4e4fa",
+                      "on-tertiary": "#233144",
+                      "inverse-on-surface": "#233143",
+                      "on-surface-variant": "#c6c6cd",
+                      "outline-variant": "#45464d",
+                      "secondary-fixed": "#acedff",
+                      "background": "#051424",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-tertiary-fixed": "#0d1c2f",
+                      "tertiary-container": "#09182a",
+                      "surface-tint": "#bec6e0",
+                      "tertiary-fixed": "#d5e3fd",
+                      "on-tertiary-container": "#738298",
+                      "tertiary": "#b9c7e0",
+                      "tertiary-fixed-dim": "#b9c7e0",
+                      "inverse-surface": "#d4e4fa",
+                      "on-surface": "#d4e4fa",
+                      "surface-container-low": "#0d1c2d",
+                      "surface-container-highest": "#273647",
+                      "on-error": "#690005",
+                      "on-primary-container": "#798098",
+                      "on-primary": "#283044",
+                      "on-secondary-fixed-variant": "#004e5c",
+                      "on-secondary": "#003640",
+                      "on-primary-fixed": "#131b2e",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "primary-fixed": "#dae2fd",
+                      "primary": "#bec6e0",
+                      "surface-variant": "#273647",
+                      "surface-container-lowest": "#010f1f",
+                      "outline": "#909097",
+                      "on-error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#4cd7f6",
+                      "on-tertiary-fixed-variant": "#3a485c",
+                      "on-secondary-container": "#00424e",
+                      "inverse-primary": "#565e74",
+                      "error-container": "#93000a",
+                      "secondary-container": "#03b5d3",
+                      "surface-dim": "#051424",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#1c2b3c",
+                      "on-secondary-fixed": "#001f26",
+                      "surface-bright": "#2c3a4c",
+                      "secondary": "#4cd7f6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "gutter": "20px",
+                      "margin-mobile": "16px",
+                      "md": "16px",
+                      "margin-desktop": "32px",
+                      "sm": "8px",
+                      "xl": "40px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-sm": ["JetBrains Mono"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "label-md": ["JetBrains Mono"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-sm": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "label-md": ["13px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .data-stream-bg {
+            background-image: radial-gradient(circle at 2px 2px, #334155 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-secondary/30">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-outline-variant bg-surface/90 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="database">database</span>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tighter text-secondary">DB_CORE</span>
+</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex gap-8">
+<a class="text-label-md font-label-md text-secondary border-b-2 border-secondary transition-colors duration-200" href="#hero">Explorer</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#types">Tipos</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#compare">Comparar</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#advantages">Vantagens</a>
+</div>
+<button class="flex items-center justify-center p-2 text-secondary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-32 pb-20 px-margin-mobile md:px-margin-desktop min-h-[618px] flex flex-col justify-center items-start overflow-hidden" id="hero">
+<div class="absolute inset-0 data-stream-bg opacity-20 pointer-events-none"></div>
+<div class="relative z-10 max-w-4xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/5 mb-6">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-label-sm font-label-sm text-secondary uppercase">Infraestrutura Escalável</span>
+</div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-background mb-6">
+                O Coração da Tecnologia: <span class="text-secondary">Bancos de Dados</span>
+</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-10 leading-relaxed max-w-2xl">
+                Sistemas robustos projetados para armazenar, gerenciar e processar volumes massivos de informações. Dos apps mobile aos sistemas financeiros, o banco de dados é a espinha dorsal de toda aplicação resiliente.
+            </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-secondary text-surface px-6 py-3 rounded font-bold text-label-md hover:opacity-90 transition-opacity flex items-center gap-2">
+                    Iniciar Exploração
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="border border-outline-variant text-on-surface px-6 py-3 rounded font-bold text-label-md hover:bg-surface-container-high transition-colors">
+                    Documentação
+                </button>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 w-[500px] h-[500px] bg-secondary/10 blur-[100px] rounded-full"></div>
+</header>
+<!-- Seção de Tipos -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest" id="types">
+<div class="mb-12">
+<h2 class="text-label-md font-label-md text-secondary uppercase tracking-[0.2em] mb-4">Classificação</h2>
+<h3 class="text-headline-md font-headline-md text-on-background">Arquiteturas de Dados Modernas</h3>
+</div>
+<div class="bento-grid">
+<!-- Relational -->
+<div class="group p-6 bg-surface-container border border-outline-variant rounded-lg hover:border-secondary transition-all duration-300 glow-cyan">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="table_chart">table_chart</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-background mb-3">Relacional (SQL)</h4>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">Estrutura tabular rígida com relacionamentos fortes. Ideal para consistência transacional (ACID).</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">MySQL</span>
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">PostgreSQL</span>
+</div>
+</div>
+<!-- Non-Relational -->
+<div class="group p-6 bg-surface-container border border-outline-variant rounded-lg hover:border-secondary transition-all duration-300 glow-cyan">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="schema">schema</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-background mb-3">Não Relacional (NoSQL)</h4>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">Flexibilidade para dados não estruturados como documentos, chaves e grafos. Alta performance.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">MongoDB</span>
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">Redis</span>
+</div>
+</div>
+<!-- Distributed -->
+<div class="group p-6 bg-surface-container border border-outline-variant rounded-lg hover:border-secondary transition-all duration-300 glow-cyan">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="hub">hub</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-background mb-3">Distribuído</h4>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">Sistemas que particionam dados entre múltiplos nós para garantir alta disponibilidade global.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">Cassandra</span>
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">CockroachDB</span>
+</div>
+</div>
+<!-- Cloud Native -->
+<div class="group p-6 bg-surface-container border border-outline-variant rounded-lg hover:border-secondary transition-all duration-300 glow-cyan">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded mb-6 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="cloud">cloud</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm text-on-background mb-3">Em Nuvem (Managed)</h4>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">Serviços totalmente gerenciados que oferecem escalonamento automático e zero manutenção física.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">AWS RDS</span>
+<span class="px-2 py-1 bg-surface text-label-sm font-label-sm text-secondary border border-secondary/20">Cloud Spanner</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tabela Comparativa -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop" id="compare">
+<div class="text-center mb-16">
+<h2 class="text-headline-md font-headline-md text-on-background mb-4">Diferenciais Estruturais</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-xl mx-auto">Comparativo técnico entre as principais abordagens de persistência de dados.</p>
+</div>
+<div class="overflow-x-auto border border-outline-variant rounded-lg">
+<table class="w-full border-collapse text-left bg-surface-container">
+<thead>
+<tr class="bg-primary-container border-b border-outline-variant">
+<th class="px-6 py-4 text-label-md font-label-md text-secondary uppercase">Aspecto</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface uppercase">SQL (Relacional)</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface uppercase">NoSQL (Não Relacional)</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-5 font-bold text-on-surface">Estrutura</td>
+<td class="px-6 py-5 text-on-surface-variant">Rígida (Esquema fixo)</td>
+<td class="px-6 py-5 text-on-surface-variant">Flexível (Esquema dinâmico)</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-5 font-bold text-on-surface">Escalabilidade</td>
+<td class="px-6 py-5 text-on-surface-variant">Vertical (Mais CPU/RAM)</td>
+<td class="px-6 py-5 text-on-surface-variant">Horizontal (Mais Servidores)</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-5 font-bold text-on-surface">Linguagem</td>
+<td class="px-6 py-5 text-on-surface-variant">SQL Declarativo</td>
+<td class="px-6 py-5 text-on-surface-variant">Variada (JSON, Unql, etc)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Vantagens e Aplicações -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop bg-surface-container-low" id="advantages">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="flex flex-col items-start gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<h4 class="text-label-md font-label-md text-on-background font-bold uppercase">Segurança</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Criptografia em repouso e controle de acesso granular.</p>
+</div>
+<div class="flex flex-col items-start gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="speed" style="font-variation-settings: 'FILL' 1;">speed</span>
+<h4 class="text-label-md font-label-md text-on-background font-bold uppercase">Performance</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Latência de milissegundos para operações críticas.</p>
+</div>
+<div class="flex flex-col items-start gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<h4 class="text-label-md font-label-md text-on-background font-bold uppercase">Big Data</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Processamento analítico em escala de petabytes.</p>
+</div>
+<div class="flex flex-col items-start gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="shopping_cart" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<h4 class="text-label-md font-label-md text-on-background font-bold uppercase">E-commerce</h4>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Inventário em tempo real e transações seguras.</p>
+</div>
+</div>
+</section>
+<!-- Visual Divider -->
+<div class="h-[1px] w-full bg-gradient-to-r from-transparent via-outline-variant to-transparent"></div>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center gap-4 py-12 px-margin-mobile md:px-margin-desktop w-full bg-surface-container-lowest mt-auto">
+<div class="flex flex-col gap-2 items-center md:items-start">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="database">database</span>
+<span class="text-label-md font-label-md font-bold text-secondary">DB_CORE INFRASTRUCTURE</span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">© 2024 DB_CORE INFRASTRUCTURE. ALL RIGHTS RESERVED.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-secondary transition-all duration-300" href="#">Arquitetura</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-secondary transition-all duration-300" href="#">Documentação</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-secondary transition-all duration-300" href="#">Segurança</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-secondary transition-all duration-300" href="#">Status</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-2 bg-surface-container border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-secondary font-bold scale-95 transition-transform duration-150" href="#hero">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-label-sm font-label-sm">Explorer</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#types">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="text-label-sm font-label-sm">Tipos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#compare">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+<span class="text-label-sm font-label-sm">Comparar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#advantages">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-label-sm font-label-sm">Vantagens</span>
+</a>
+</div>
+<script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple intersection observer for reveal effect
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
